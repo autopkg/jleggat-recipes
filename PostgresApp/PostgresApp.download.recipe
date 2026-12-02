@@ -3,29 +3,33 @@
 <plist version="1.0">
 <dict>
     <key>Description</key>
-    <string>Downloads the current release version of Postgres.app.</string>
+    <string>Downloads the current stable multi-version bundle of Postgres.app. Override ASSET_REGEX to select a different official release asset. Existing overrides using the obsolete release appcast URL input should migrate to ASSET_REGEX.</string>
     <key>Identifier</key>
     <string>com.github.jleggat.PostgresApp.download</string>
     <key>Input</key>
     <dict>
         <key>NAME</key>
         <string>PostgresApp</string>
-        <!--Postgres.app with PostgreSQL 14 binary: https://postgresapp.com/sparkle/updates_14.xml
-        Postgres.app with PostgreSQL 10, 11, 12, 13, 14 and 15 binaries: https://postgresapp.com/sparkle/updates_10_11_12_13_14_15.xml-->
-        <key>release</key>
-        <string>https://postgresapp.com/sparkle/updates_11_12_13_14_15_16.xml</string>
+        <key>ASSET_REGEX</key>
+        <string>^Postgres-[0-9]+(?:\.[0-9]+)+-(?:[0-9]+(?:\.[0-9]+)?-)+[0-9]+(?:\.[0-9]+)?\.dmg$</string>
     </dict>
     <key>MinimumVersion</key>
-    <string>0.2.0</string>
+    <string>0.5.0</string>
     <key>Process</key>
     <array>
       <dict>
           <key>Processor</key>
-          <string>SparkleUpdateInfoProvider</string>
+          <string>GitHubReleasesInfoProvider</string>
           <key>Arguments</key>
           <dict>
-              <key>appcast_url</key>
-              <string>%release%</string>
+              <key>github_repo</key>
+              <string>PostgresApp/PostgresApp</string>
+              <key>asset_regex</key>
+              <string>%ASSET_REGEX%</string>
+              <key>include_prereleases</key>
+              <false/>
+              <key>sort_by_highest_tag_names</key>
+              <true/>
           </dict>
       </dict>
         <dict>
