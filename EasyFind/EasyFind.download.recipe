@@ -11,7 +11,7 @@
 		<key>NAME</key>
 		<string>EasyFind</string>
 		<key>DOWNLOAD_URL</key>
-		<string>https://www.devontechnologies.com/apps/freeware/easyfind</string>
+		<string>https://www.devontechnologies.com/download/apps</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>0.2.0</string>
@@ -25,7 +25,7 @@
 				<key>url</key>
 				<string>%DOWNLOAD_URL%</string>
 				<key>re_pattern</key>
-				<string>'(https://.*EasyFind\.app\.zip)'</string>
+				<string>href=["'](https://download\.devontechnologies\.com/[^"'&lt;&gt;\s]+/EasyFind\.app\.zip)["']</string>
 			</dict>
 		</dict>
 		<dict>
